@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="gray">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapLam - Multi-Platform Downloader</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <header class="navbar glass">
+    <div class="nav-left">
+      <button id="toggle-chat-btn" class="icon-btn"><i class="fa-solid fa-comments"></i> <span>Live Chat</span></button>
+      <div class="brand"><i class="fa-solid fa-bolt brand-icon"></i><span>SnapLam</span></div>
+    </div>
+    <div class="nav-right">
+      <div class="theme-selector">
+        <select id="theme-select">
+          <option value="gray">Abu-abu (Default)</option>
+          <option value="blue">Biru</option>
+          <option value="white">Putih</option>
+          <option value="orange">Orange</option>
+          <option value="gold">Emas</option>
+        </select>
+      </div>
+      <div id="auth-section"><button id="open-auth-modal" class="btn-primary-sm">Login / Register</button></div>
+    </div>
+  </header>
+
+  <aside id="chat-sidebar" class="chat-sidebar glass hidden">
+    <div class="chat-header"><h3>Community Chat</h3><button id="close-chat-btn" class="close-btn">&times;</button></div>
+    <div id="chat-messages" class="chat-messages"></div>
+    <div class="chat-input-box">
+      <input type="text" id="chat-input" placeholder="Tulis pesan..." autocomplete="off">
+      <button id="send-chat-btn"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </aside>
+
+  <main class="main-container">
+    <div id="broadcast-banner" class="broadcast-banner hidden">
+      <div class="broadcast-content"><span class="badge-admin">📢 PENGUMUMAN</span><span id="broadcast-msg"></span></div>
+      <button class="close-broadcast" onclick="this.parentElement.classList.add('hidden')">&times;</button>
+    </div>
+
+    <section id="admin-panel" class="card glass hidden">
+      <div class="card-header border-gold"><h2>Admin Dashboard</h2></div>
+      <div class="admin-grid">
+        <div class="stat-box"><div><span>Total</span><h3 id="stat-total">0</h3></div></div>
+        <div class="stat-box success"><div><span>Sukses</span><h3 id="stat-success">0</h3></div></div>
+        <div class="stat-box danger"><div><span>Gagal</span><h3 id="stat-failed">0</h3></div></div>
+      </div>
+      <div class="broadcast-form">
+        <div class="input-group">
+          <input type="text" id="broadcast-input" placeholder="Kirim Broadcast...">
+          <button id="send-broadcast-btn" class="btn-gold">Kirim</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card glass downloader-card">
+      <div class="card-header text-center">
+        <h1>SnapLam Downloader</h1>
+      </div>
+      <div class="platform-selector">
+        <button class="platform-btn active" data-platform="tiktok">TikTok</button>
+        <button class="platform-btn" data-platform="instagram">Instagram</button>
+        <button class="platform-btn" data-platform="youtube">YouTube</button>
+        <button class="platform-btn" data-platform="capcut">CapCut</button>
+        <button class="platform-btn" data-platform="facebook">Facebook</button>
+        <button class="platform-btn" data-platform="spotify">Spotify</button>
+        <button class="platform-btn" data-platform="terabox">Terabox</button>
+      </div>
+      <form id="download-form" class="download-form">
+        <div class="input-container">
+          <input type="url" id="url-input" placeholder="URL Video..." required autocomplete="off">
+          <select id="res-select" class="res-select"><option value="1080p">1080p</option><option value="750p">750p</option></select>
+          <button type="submit" class="btn-primary">Download</button>
+        </div>
+      </form>
+      <div id="result-box" class="result-box hidden"><div id="result-content"></div></div>
+    </section>
+
+    <section class="card glass console-card">
+      <div class="console-header"><div>LIVE ACTIVITY LOG</div><div>LIVE</div></div>
+      <div id="console-logs" class="console-body"></div>
+    </section>
+  </main>
+
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content glass">
+      <button id="close-auth-modal" class="close-btn">&times;</button>
+      <form id="login-form" class="auth-form">
+        <label>Username</label><input type="text" id="login-username" required>
+        <label>Password</label><input type="password" id="login-password" required>
+        <button type="submit" class="btn-primary full-width" style="margin-top:10px;">Login</button>
+      </form>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
